@@ -1783,6 +1783,103 @@
   .event-bar__cta-short{display:inline}
 }
 
+/* ----------------- Acquisition announcement strip (top of header, every page) ----------------- */
+:root{
+  --ann-h:62px;
+  --zh-gradient:linear-gradient(90deg,#E8178A 0%,#B33BC2 55%,#7E46CF 100%);
+}
+.ann-bar{
+  position:relative;color:#fff;
+  background:
+    radial-gradient(40% 160% at 30% 50%,rgba(150,60,200,.14) 0%,rgba(150,60,200,0) 70%),
+    linear-gradient(90deg,#1C1433 0%,#16162F 50%,#0F1A2E 100%);
+  max-height:var(--ann-h);overflow:hidden;
+  transition:max-height .45s var(--ease-out);
+}
+.ann-bar[hidden]{display:none}
+.ann-bar::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,#E8178A 0%,#9B45D6 50%,#2B7BE0 100%);
+}
+.ann-bar__inner{
+  display:flex;align-items:center;justify-content:center;gap:clamp(18px,2vw,34px);
+  height:var(--ann-h);padding-right:64px;
+}
+.ann-bar__logos{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.ann-bar__logos img{display:block;height:28px;width:auto}
+.ann-bar__plus{color:rgba(255,255,255,.55);font-size:1.25rem;font-weight:500;line-height:1}
+
+/* ZentrumHub wordmark: "Hub" sits inside a gradient ring with a dot */
+.zh-logo{display:inline-flex;align-items:center;font-size:1.1875rem;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.zh-logo__hub{position:relative;display:inline-block;margin-left:5px;padding:0 1px}
+.zh-logo__hub::before{
+  content:"";position:absolute;left:50%;top:50%;width:2.15em;height:2.15em;transform:translate(-50%,-50%);
+  border-radius:50%;padding:2px;background:linear-gradient(200deg,#8E4FE0 0%,#C23FBF 50%,#E8178A 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.zh-logo__hub::after{
+  content:"";position:absolute;right:-.62em;top:-.62em;width:7px;height:7px;border-radius:50%;background:#D24BD8;
+}
+
+.ann-bar__divider{width:1px;height:28px;background:rgba(255,255,255,.18);flex-shrink:0}
+.ann-bar__text{margin:0;font-size:1.0625rem;font-weight:500;letter-spacing:-.005em;line-height:1.3;white-space:nowrap}
+.ann-bar__zh{background:linear-gradient(90deg,#EE4FA6 0%,#C86BE6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ann-bar__ts{color:#3FB4F5}
+
+.ann-bar__cta{
+  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;white-space:nowrap;
+  padding:11px 26px;border-radius:var(--radius-pill);
+  background:var(--zh-gradient);color:#fff;font-size:1.0625rem;font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 6px 20px rgba(200,40,160,.28);
+  transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),filter .35s var(--ease-out);
+}
+.ann-bar__cta:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 8px 26px rgba(200,40,160,.42)}
+.ann-bar__cta-short{display:none}
+
+.ann-bar__close{
+  position:absolute;right:clamp(12px,2vw,30px);top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;
+  background:transparent;color:rgba(255,255,255,.7);cursor:pointer;
+  transition:color .25s,background .25s;
+}
+.ann-bar__close:hover,.ann-bar__close:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
+
+/* Desktop: header is fixed, so reserve room for the strip and fold it away on scroll */
+@media (min-width:1101px){
+  body:has(.ann-bar:not([hidden])){padding-top:var(--ann-h)}
+  .site-header.is-scrolled .ann-bar{max-height:0}
+}
+/* Narrower screens keep both logos and drop the tagline instead; on mobile the header sits in flow */
+@media (max-width:1380px){
+  .ann-bar__more{display:none}
+}
+@media (max-width:1100px){
+  .site-header.nav-is-open .ann-bar{display:none}
+}
+@media (max-width:1060px){
+  .ann-bar__cta-long{display:none}
+  .ann-bar__cta-short{display:inline}
+}
+/* Tablets and phones: logos on the first line, message and button on the second */
+@media (max-width:940px){
+  .ann-bar{max-height:none}
+  .ann-bar__inner{flex-wrap:wrap;row-gap:6px;column-gap:14px;height:auto;padding-top:10px;padding-bottom:12px;padding-right:44px;padding-left:44px}
+  .ann-bar__logos{flex-basis:100%;justify-content:center;gap:12px;padding-block:6px}
+  .ann-bar__logos img{height:23px}
+  .zh-logo{font-size:1rem}
+  .ann-bar__plus{font-size:1.05rem}
+  .ann-bar__divider{display:none}
+  .ann-bar__text{font-size:var(--text-xs)}
+  .ann-bar__cta{padding:6px 14px;font-size:var(--text-xs);box-shadow:none}
+  .ann-bar__close{top:24px;right:6px;width:36px;height:36px}
+}
+@media (max-width:420px){
+  .ann-bar__inner{padding-left:12px;padding-right:12px;column-gap:10px}
+  .ann-bar__text{font-size:.75rem}
+  .ann-bar__cta{padding:5px 12px;font-size:.75rem}
+}
+
 /* ----------------- Events page ----------------- */
 .text-gradient{background:var(--brand-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
 
