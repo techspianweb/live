@@ -33,6 +33,17 @@
   const eventBar = document.querySelector('.event-bar[data-until]');
   if (eventBar && new Date() > new Date(eventBar.dataset.until + 'T23:59:59')) eventBar.remove();
 
+  /* ---------- Acquisition strip: stay closed once a visitor dismisses it ---------- */
+  const annBar = document.querySelector('.ann-bar');
+  if (annBar) {
+    try { if (localStorage.getItem('ann-zh-closed') === '1') annBar.hidden = true; } catch (e) {}
+    const annClose = annBar.querySelector('.ann-bar__close');
+    if (annClose) annClose.addEventListener('click', () => {
+      annBar.hidden = true;
+      try { localStorage.setItem('ann-zh-closed', '1'); } catch (e) {}
+    });
+  }
+
   /* ---------- Events page: "Starts in N days" chips ---------- */
   document.querySelectorAll('[data-starts]').forEach(el => {
     const now = new Date();
