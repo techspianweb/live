@@ -1850,22 +1850,34 @@
   body:has(.ann-bar:not([hidden])){padding-top:var(--ann-h)}
   .site-header.is-scrolled .ann-bar{max-height:0}
 }
-/* Narrower screens: drop the logos so the message and button fit; on mobile the header sits in flow */
+/* Narrower screens keep both logos and drop the tagline instead; on mobile the header sits in flow */
 @media (max-width:1380px){
-  .ann-bar__logos,.ann-bar__divider{display:none}
+  .ann-bar__more{display:none}
 }
 @media (max-width:1100px){
   .site-header.nav-is-open .ann-bar{display:none}
 }
-@media (max-width:700px){
-  :root{--ann-h:60px}
-  .ann-bar__inner{justify-content:space-between;gap:12px;padding-right:44px}
-  .ann-bar__text{font-size:var(--text-xs);white-space:normal}
-  .ann-bar__more{display:none}
-  .ann-bar__cta{padding:7px 14px;font-size:var(--text-xs);box-shadow:none}
+@media (max-width:1060px){
   .ann-bar__cta-long{display:none}
   .ann-bar__cta-short{display:inline}
-  .ann-bar__close{right:4px;width:36px;height:36px}
+}
+/* Tablets and phones: logos on the first line, message and button on the second */
+@media (max-width:940px){
+  .ann-bar{max-height:none}
+  .ann-bar__inner{flex-wrap:wrap;row-gap:6px;column-gap:14px;height:auto;padding-top:10px;padding-bottom:12px;padding-right:44px;padding-left:44px}
+  .ann-bar__logos{flex-basis:100%;justify-content:center;gap:12px;padding-block:6px}
+  .ann-bar__logos img{height:23px}
+  .zh-logo{font-size:1rem}
+  .ann-bar__plus{font-size:1.05rem}
+  .ann-bar__divider{display:none}
+  .ann-bar__text{font-size:var(--text-xs)}
+  .ann-bar__cta{padding:6px 14px;font-size:var(--text-xs);box-shadow:none}
+  .ann-bar__close{top:24px;right:6px;width:36px;height:36px}
+}
+@media (max-width:420px){
+  .ann-bar__inner{padding-left:12px;padding-right:12px;column-gap:10px}
+  .ann-bar__text{font-size:.75rem}
+  .ann-bar__cta{padding:5px 12px;font-size:.75rem}
 }
 
 /* ----------------- Events page ----------------- */
